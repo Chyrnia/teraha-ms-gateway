@@ -23,6 +23,9 @@ public class GatewayConfig {
 					.path("/security/v3/api-docs")
 					.filters(f -> f.stripPrefix(1))
 					.uri("lb://SECURITY"))
+			.route("contact", route -> route
+					.path("/contact")
+					.uri("lb://SECURITY"))
 			.route("products-docs", route -> route
 					.path("/products/v3/api-docs")
 					.filters(f -> f.stripPrefix(1))
